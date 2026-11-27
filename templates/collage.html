@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}コラージュ編集 | Picto{% endblock %}
+{% block content %}
+<section class="workspace-page">
+  <div class="page-intro"><a class="back-link" href="{{ url_for('index') }}">← トップへ戻る</a><p class="eyebrow">COLLAGE MAKER</p><h1>コラージュを作る</h1><p>写真を最大9枚まで追加して、自由に組み合わせましょう。</p></div>
+  <div class="collage-layout">
+    <aside class="tool-panel collage-tools">
+      <label class="upload-button" for="collageUpload"><span>＋</span> 画像を追加</label>
+      <input id="collageUpload" type="file" accept="image/*" multiple hidden>
+      <p class="counter"><strong id="imageCount">0</strong> / 9 枚選択中</p>
+      <div class="control-group"><label for="layoutSelect">レイアウト</label><select id="layoutSelect"><option value="auto">枚数に合わせる</option><option value="grid2">2分割（横）</option><option value="grid3">3分割（横）</option><option value="grid4">4分割</option><option value="grid6">6分割</option><option value="grid9">9分割</option></select></div>
+      <div class="control-group"><label for="gapRange">写真の間隔 <output id="gapValue">12px</output></label><input id="gapRange" type="range" min="0" max="40" value="12"></div>
+      <div class="control-group"><label for="edgeRange">境目のぼかし <output id="edgeValue">0</output></label><input id="edgeRange" type="range" min="0" max="30" value="0"></div>
+      <div class="control-group"><label for="shapeAll">追加する画像の形</label><select id="shapeAll"><option value="rectangle">長方形</option><option value="square">正方形</option><option value="circle">円形</option></select></div>
+      <div class="control-group"><label>画像ごとの形状</label><div id="shapeControls" class="shape-controls"><span class="small-help">画像を追加すると、ここで1枚ずつ形を変更できます。</span></div></div>
+      <button class="button button-primary button-full" id="downloadCollage" disabled>コラージュを保存 ↓</button>
+      <button class="button button-outline button-full" id="clearCollage" disabled>すべて削除</button>
+      <p class="small-help">画像はブラウザ内で合成されます。選択した画像はサーバーに保存されません。</p>
+    </aside>
+    <section class="preview-panel">
+      <div class="preview-top"><span>COLLAGE PREVIEW</span><span id="collageStatus">画像を追加してください</span></div>
+      <div class="canvas-wrap collage-canvas-wrap"><canvas id="collageCanvas" width="1200" height="1200"></canvas><div class="empty-state" id="collageEmpty"><div class="empty-icon">▦</div><strong>コラージュを作成しましょう</strong><span>「画像を追加」から写真を選択してください</span></div></div>
+      <p class="preview-caption">各画像の形状は左側の「画像ごとの形状」から変更できます。</p>
+    </section>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/collage.js') }}"></script>{% endblock %}

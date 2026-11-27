@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Picto - 写真を、もっと自由に。{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">SIMPLE PHOTO EDITOR</p>
+    <h1>写真を、もっと<br><span>自由に。</span></h1>
+    <p class="hero-lead">スマートフォンでもPCでも。お気に入りの写真を、かんたんに編集・コラージュ。</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="{{ url_for('editor') }}">1枚の画像を編集 <span>→</span></a>
+      <a class="button button-light" href="{{ url_for('collage') }}">コラージュを作る <span>→</span></a>
+    </div>
+    <p class="privacy-note"><span class="privacy-dot"></span> 選んだ画像は基本的にブラウザ内で処理されます</p>
+  </div>
+  <div class="hero-art" aria-label="写真コラージュのイメージ">
+    <div class="art-card art-card-one"><div class="art-sun"></div><div class="art-hill"></div></div>
+    <div class="art-card art-card-two"><div class="art-flower">✿</div><small>little moments</small></div>
+    <div class="art-card art-card-three"><div class="art-wave"></div><small>summer days</small></div>
+    <div class="art-sticker">CREATE<br>YOUR<br>STORY</div>
+  </div>
+</section>
+<section class="feature-section">
+  <div class="section-heading"><p class="eyebrow">CHOOSE YOUR TOOL</p><h2>編集したい内容を選んでください</h2></div>
+  <div class="feature-grid">
+    <a class="feature-card" href="{{ url_for('editor') }}">
+      <div class="feature-icon icon-photo">▧</div><p class="feature-kicker">01 / PHOTO EDIT</p>
+      <h3>1枚の画像を編集</h3><p>形を整えたり、モザイクやぼかしを加えたり。1枚の写真を手軽に加工できます。</p><span class="feature-link">編集をはじめる →</span>
+    </a>
+    <a class="feature-card" href="{{ url_for('collage') }}">
+      <div class="feature-icon icon-collage">▦</div><p class="feature-kicker">02 / COLLAGE</p>
+      <h3>コラージュを作る</h3><p>最大9枚の写真を組み合わせて、自分だけのレイアウトを作成できます。</p><span class="feature-link">作成をはじめる →</span>
+    </a>
+  </div>
+</section>
+<section class="note-band"><div><p class="eyebrow">MADE FOR EVERY DEVICE</p><h2>スマホでも、パソコンでも。</h2><p>画面サイズに合わせて使いやすく表示。完成した画像は端末に保存できます。</p></div><div class="note-symbol">✳</div></section>
+{% endblock %}
